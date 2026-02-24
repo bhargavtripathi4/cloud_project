@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Storage Manager - Secure IAM Solution</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="navbar-container">
+                <div class="navbar-brand">
+                    <h1>☁️ Cloud Storage Manager</h1>
+                </div>
+                <div id="navMenu" class="navbar-menu" style="display: none;">
+                    <span id="userName" class="nav-user"></span>
+                    <button id="logoutBtn" class="nav-btn logout-btn">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Auth Section -->
+            <div id="authSection" class="auth-section">
+                <div class="auth-container">
+                    <div class="auth-box">
+                        <h2 id="authTitle">Login</h2>
+                        
+                        <form id="authForm">
+                            <div id="registerFields" style="display: none;">
+                                <div class="form-group">
+                                    <label for="regUsername">Username:</label>
+                                    <input type="text" id="regUsername" name="username" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="regEmail">Email:</label>
+                                    <input type="email" id="regEmail" name="email" required>
+                                </div>
+                            </div>
+
+                            <div id="loginFields">
+                                <div class="form-group">
+                                    <label for="loginUsername">Username:</label>
+                                    <input type="text" id="loginUsername" name="username" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password">Password:</label>
+                                <input type="password" id="password" name="password" required>
+                            </div>
+
+                            <button type="submit" id="submitBtn" class="btn btn-primary">Login</button>
+                        </form>
+
+                        <div class="auth-toggle">
+                            <p>
+                                <span id="toggleText">Don't have an account?</span>
+                                <button type="button" id="toggleBtn" class="link-btn">Register here</button>
+                            </p>
+                        </div>
+
+                        <div id="authMessage" class="message"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="dashboard-section" style="display: none;">
+                <div class="dashboard-container">
+                    <!-- Upload Section -->
+                    <div class="upload-section">
+                        <h2>Upload File</h2>
+                        <div class="upload-box">
+                            <input type="file" id="fileInput">
+                            <button id="uploadBtn" class="btn btn-success">Upload</button>
+                            <p id="uploadMessage" class="message"></p>
+                        </div>
+                    </div>
+
+                    <!-- Files List Section -->
+                    <div class="files-section">
+                        <h2>Your Files</h2>
+                        <div id="filesContainer" class="files-container">
+                            <p class="loading">Loading files...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Details Modal -->
+            <div id="fileModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2 id="modalTitle">File Details</h2>
+                    
+                    <div id="fileDetailsContent">
+                        <!-- File details will be populated here -->
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button id="downloadBtn" class="btn btn-primary">Download</button>
+                        <button id="newVersionBtn" class="btn btn-info">Upload New Version</button>
+                        <button id="versionsBtn" class="btn btn-info">View Versions</button>
+                        <button id="deleteBtn" class="btn btn-danger">Delete</button>
+                    </div>
+
+                    <div id="versionList" style="display: none;">
+                        <h3>File Versions</h3>
+                        <div id="versionsContainer"></div>
+                    </div>
+
+                    <div id="newVersionForm" style="display: none;">
+                        <h3>Upload New Version</h3>
+                        <input type="file" id="newVersionInput">
+                        <button id="confirmVersionBtn" class="btn btn-success">Confirm Upload</button>
+                    </div>
+
+                    <p id="modalMessage" class="message"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Cloud Storage Manager - Secure IAM Solution. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
