@@ -16,10 +16,18 @@ load_dotenv()
 # Initialize Flask app
 app = Flask(__name__)
 app.config.from_object(DevelopmentConfig)
-CORS(app)
 
-# Initialize database
-init_db()
+# Configure CORS properly for development
+cors_config = {
+    "origins": ["http://localhost:8000", "http://localhost:3000", "http://127.0.0.1:8000"],
+    "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    "allow_headers": ["Content-Type", "Authorization"]
+}
+CORS(app, resources={r"/api/*": cors_config})
+
+# Initialize database within app context
+with app.app_context():
+    init_db()
 
 # Initialize S3 storage
 storage = S3Storage()
