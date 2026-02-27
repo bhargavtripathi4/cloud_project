@@ -2,6 +2,8 @@ import unittest
 import json
 import sys
 import os
+import time
+import sqlite3
 sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
 from app import app
@@ -16,10 +18,13 @@ class CloudStorageTestCase(unittest.TestCase):
         app.config['TESTING'] = True
         app.config['DATABASE'] = 'test.db'
         self.app = app
+        
+        # Initialize database WITHIN app context
+        with app.app_context():
+            init_db()
+        
         self.client = app.test_client()
         
-        # Create test database
-        init_db()
         self.test_user = {
             'username': 'testuser',
             'email': 'test@example.com',
@@ -29,9 +34,25 @@ class CloudStorageTestCase(unittest.TestCase):
     
     def tearDown(self):
         """Clean up after tests"""
-        # Remove test database
+        # Close all database connections
+        try:
+            conn = get_db()
+            conn.close()
+        except:
+            pass
+        
+        # Wait a bit and retry removing the database file
         if os.path.exists('test.db'):
-            os.remove('test.db')
+            time.sleep(0.1)
+            try:
+                os.remove('test.db')
+            except PermissionError:
+                # Try one more time
+                time.sleep(0.2)
+                try:
+                    os.remove('test.db')
+                except:
+                    pass
     
     # ==================== AUTHENTICATION TESTS ====================
     

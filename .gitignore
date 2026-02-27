@@ -66,3 +66,6 @@ node_modules/
 # Deployment
 .deployment/
 release/
+
+.venv/
+cloud_storage.db

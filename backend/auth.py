@@ -1,6 +1,6 @@
 import jwt
 import bcrypt
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from functools import wraps
 from flask import request, jsonify
 from config import Config
@@ -17,11 +17,12 @@ def verify_password(password, password_hash):
 
 def generate_token(user_id, username):
     """Generate JWT token"""
+    now = datetime.now(timezone.utc)
     payload = {
         'user_id': user_id,
         'username': username,
-        'iat': datetime.utcnow(),
-        'exp': datetime.utcnow() + timedelta(seconds=Config.JWT_EXPIRATION)
+        'iat': now,
+        'exp': now + timedelta(seconds=Config.JWT_EXPIRATION)
     }
     token = jwt.encode(payload, Config.JWT_SECRET, algorithm='HS256')
     return token

@@ -4,9 +4,20 @@ from datetime import datetime
 
 DATABASE = 'cloud_storage.db'
 
+def get_database_path():
+    """Get database path, respecting Flask app config"""
+    try:
+        from flask import current_app
+        if current_app and hasattr(current_app, 'config') and 'DATABASE' in current_app.config:
+            return current_app.config['DATABASE']
+    except:
+        pass
+    return DATABASE
+
 def init_db():
     """Initialize database with required tables"""
-    conn = sqlite3.connect(DATABASE)
+    db_path = get_database_path()
+    conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     
     # Users table
@@ -83,7 +94,8 @@ def init_db():
 
 def get_db():
     """Get database connection"""
-    conn = sqlite3.connect(DATABASE)
+    db_path = get_database_path()
+    conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     return conn
 

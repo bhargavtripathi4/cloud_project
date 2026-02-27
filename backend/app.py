@@ -1,6 +1,7 @@
 from flask import Flask, request, jsonify, send_file
 from flask_cors import CORS
 import os
+import tempfile
 from dotenv import load_dotenv
 from config import Config, DevelopmentConfig
 from models import init_db, User, File, get_db
@@ -119,9 +120,10 @@ def upload_file(user):
         if file.filename == '':
             return jsonify({'message': 'No file selected'}), 400
         
-        # Save file temporarily
-        temp_path = f'/tmp/{file.filename}'
-        file.save(temp_path)
+        # Save file temporarily using tempfile
+        with tempfile.NamedTemporaryFile(delete=False) as tmp_file:
+            temp_path = tmp_file.name
+            file.save(temp_path)
         
         # Upload to S3
         file_id = storage.upload_file(temp_path, user_id, file.filename)
@@ -245,9 +247,10 @@ def upload_new_version(user, file_id):
         if file.filename == '':
             return jsonify({'message': 'No file selected'}), 400
         
-        # Save file temporarily
-        temp_path = f'/tmp/{file.filename}'
-        file.save(temp_path)
+        # Save file temporarily using tempfile
+        with tempfile.NamedTemporaryFile(delete=False) as tmp_file:
+            temp_path = tmp_file.name
+            file.save(temp_path)
         
         # Upload new version to S3
         if storage.upload_new_version(file_id, temp_path, user_id):
